@@ -85,6 +85,55 @@ pre code{padding:0;background:none}
 }
 .hidden{display:none!important}
 .progress{height:3px;position:fixed;top:var(--header);left:0;z-index:30;background:var(--accent);width:0}
+
+/* Themed scrollbars — Dulla Book / Rust Book-inspired */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #2b75c9 #0d1117;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #26384d;
+  border: 2px solid #0d1117;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #2b75c9;
+}
+
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: #26384d #151b24;
+}
+
+aside::-webkit-scrollbar {
+  width: 9px;
+}
+
+aside::-webkit-scrollbar-track {
+  background: #151b24;
+}
+
+aside::-webkit-scrollbar-thumb {
+  background: #26384d;
+  border: 2px solid #151b24;
+  border-radius: 999px;
+}
+
+aside::-webkit-scrollbar-thumb:hover {
+  background: #2b75c9;
+}
+
 @media(max-width:1200px){
   main{
     padding-left:clamp(28px,4vw,55px);
