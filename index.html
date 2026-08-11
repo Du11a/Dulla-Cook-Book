@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dulla Book — Building Production-Ready Single-Page Websites</title>
+<meta name="description" content="A project-first guide to building production-ready single-page websites with HTML, Tailwind CSS, and Alpine.js.">
+<style>
+:root{
+  --bg:#fff;--panel:#f6f7f9;--text:#24292f;--muted:#667085;--border:#d9dee7;
+  --accent:#0969da;--code:#f6f8fa;--header:58px;--sidebar:280px;
+}
+[data-theme="dark"]{
+  --bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#8b949e;--border:#30363d;
+  --accent:#58a6ff;--code:#161b22;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,header,aside,button,.search,pre,.note,.checkpoint{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{
+  position:fixed;inset:0 0 auto 0;height:var(--header);z-index:20;
+  display:flex;align-items:center;border-bottom:1px solid var(--border);
+  background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)
+}
+.brand{font-weight:750;font-size:17px;text-decoration:none;color:var(--text);white-space:nowrap}
+.header-inner{width:100%;display:flex;align-items:center;gap:18px;padding:0 20px}
+.header-actions{margin-left:auto;display:flex;gap:8px}
+button,.icon-btn{
+  border:1px solid var(--border);background:var(--bg);color:var(--text);
+  border-radius:7px;padding:7px 10px;cursor:pointer
+}
+.icon-btn{display:none}
+.layout{display:flex;min-height:100vh;padding-top:var(--header)}
+aside{
+  position:fixed;top:var(--header);bottom:0;width:var(--sidebar);overflow:auto;
+  border-right:1px solid var(--border);background:var(--panel);padding:24px 18px
+}
+aside h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 10px 7px}
+aside h3:first-child{margin-top:0}
+.toc a{display:block;padding:5px 10px;color:var(--muted);text-decoration:none;border-radius:6px;font-size:14px}
+.toc a:hover,.toc a.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+main{margin-left:var(--sidebar);width:min(900px,100%);padding:55px 55px 100px}
+.chapter{scroll-margin-top:78px;margin-bottom:85px}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+h1{font-size:40px;line-height:1.15;letter-spacing:-.025em;margin:10px 0 20px}
+h2{font-size:27px;line-height:1.25;margin:35px 0 13px}
+h3{font-size:20px;margin:27px 0 10px}
+p{margin:10px 0}
+.lead{font-size:18px;color:var(--muted)}
+a{color:var(--accent)}
+ul,ol{padding-left:25px}
+li{margin:5px 0}
+pre{
+  position:relative;background:var(--code);border:1px solid var(--border);border-radius:9px;
+  padding:18px;overflow:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace
+}
+code{font:0.92em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:2px 5px;border-radius:4px}
+pre code{padding:0;background:none}
+.copy{position:absolute;right:9px;top:9px;font-size:12px}
+.note,.checkpoint{
+  border-left:4px solid var(--accent);background:var(--panel);padding:12px 16px;margin:18px 0;border-radius:0 7px 7px 0
+}
+.checkpoint{border-left-color:#6f42c1}
+.hero{
+  padding:15px 0 65px;border-bottom:1px solid var(--border);margin-bottom:65px
+}
+.hero h1{font-size:48px}
+.tag{display:inline-block;border:1px solid var(--border);border-radius:99px;padding:3px 9px;margin:3px;font-size:12px;color:var(--muted)}
+.chapter-nav{display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:22px;margin-top:35px}
+.search{
+  width:100%;margin:0 0 14px;padding:9px 11px;border:1px solid var(--border);
+  border-radius:7px;background:var(--bg);color:var(--text)
+}
+.hidden{display:none!important}
+.progress{height:3px;position:fixed;top:var(--header);left:0;z-index:30;background:var(--accent);width:0}
+@media(max-width:850px){
+  .icon-btn{display:block}
+  aside{transform:translateX(-100%);transition:.2s;z-index:15;box-shadow:8px 0 30px #0002}
+  aside.open{transform:translateX(0)}
+  main{margin-left:0;padding:40px 22px 80px}
+  .hero h1{font-size:38px}
+}
+@media(max-width:520px){h1{font-size:32px}.hero h1{font-size:35px}.header-inner{padding:0 12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <button class="icon-btn" id="menuBtn" aria-label="Open table of contents">☰</button>
+    <a class="brand" href="#top">The Dulla Book</a>
+    <div class="header-actions">
+      <button id="themeBtn" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</header>
+<div class="progress" id="progress"></div>
+
+<div class="layout">
+<aside id="sidebar">
+  <input class="search" id="search" type="search" placeholder="Search chapters…">
+  <nav class="toc" id="toc">
+    <h3>Start Here</h3>
+    <a href="#preface">Preface</a>
+    <a href="#toc">Contents</a>
+    <h3>Part I — Project & Browser</h3>
+    <a href="#ch1">1. The Website</a><a href="#ch2">2. Browser, HTML, CSS & JS</a><a href="#ch3">3. Create the Project</a>
+    <h3>Part II — HTML</h3>
+    <a href="#ch4">4. Semantic HTML</a><a href="#ch5">5. Navigation & Hero</a><a href="#ch6">6. Sections & Cards</a>
+    <h3>Part III — Tailwind</h3>
+    <a href="#ch7">7. Utility Mindset</a><a href="#ch8">8. Containers & Type</a><a href="#ch9">9. Flexbox & Grid</a><a href="#ch10">10. Responsive Design</a><a href="#ch11">11. Images & Effects</a>
+    <h3>Part IV — Alpine</h3>
+    <a href="#ch12">12. State & Events</a><a href="#ch13">13. Mobile Navigation</a><a href="#ch14">14. FAQ</a><a href="#ch15">15. Gallery & Modal</a><a href="#ch16">16. Forms</a>
+    <h3>Part V — Professional</h3>
+    <a href="#ch17">17. Accessibility</a><a href="#ch18">18. Performance</a><a href="#ch19">19. Production QA</a><a href="#ch20">20. Git & Deployment</a>
+    <h3>Part VI — Workflow</h3>
+    <a href="#ch21">21. Dulla Workflow</a><a href="#ch22">22. Troubleshooting</a><a href="#ch23">23. AI-Assisted Development</a><a href="#ch24">24. Capstone</a>
+    <h3>Reference</h3>
+    <a href="#quick">Quick Reference</a><a href="#checklist">Project Checklist</a><a href="#next">What to Learn Next</a>
+  </nav>
+</aside>
+
+<main id="top">
+<section class="hero">
+  <div class="kicker">HTML • Tailwind CSS • Alpine.js</div>
+  <h1>The Dulla Book</h1>
+  <p class="lead">Building a Production-Ready Single-Page Website</p>
+  <p>A project-first guide to learning the stack by building one complete brochure or landing website—from an empty folder to a deployed, tested page.</p>
+  <span class="tag">Mobile-first</span><span class="tag">Production QA</span><span class="tag">GitHub Pages</span><span class="tag">AI-assisted workflow</span>
+</section>
+
+<section class="chapter" id="preface">
+<div class="kicker">Start Here</div><h1>Preface — How to Use This Book</h1>
+<p>This is not three manuals glued together. The goal is to learn HTML, Tailwind CSS, and Alpine.js as one working system by building a single-page brochure website from an empty folder to a production deployment.</p>
+<p>The learning model is simple: <strong>build → encounter a problem → learn the smallest concept that solves it → implement → test → move forward.</strong> You do not need to memorize every HTML element, Tailwind utility, or Alpine directive.</p>
+<div class="note"><strong>Mental model:</strong> HTML defines structure and meaning. Tailwind controls appearance and layout. Alpine adds small interactive behaviors. Git/GitHub handles versioning and deployment. QA proves the production site works.</div>
+<h2>The Finished Project</h2>
+<ul><li>Responsive navigation with a mobile menu</li><li>Hero section and CTA</li><li>About/story section</li><li>Services/features grid</li><li>Image gallery</li><li>Testimonials/social proof</li><li>FAQ accordion</li><li>Contact/inquiry form</li><li>Accessibility and performance checks</li><li>Production deployment and final QA</li></ul>
+</section>
+
+<section class="chapter" id="toc">
+<div class="kicker">Contents</div><h1>Table of Contents</h1>
+<p>The book is deliberately linear, but each chapter is also linked from the sidebar so you can jump around when you need a reference.</p>
+<ol>
+<li>Project and Browser — understand what you are building.</li><li>HTML — create the semantic page structure.</li><li>Tailwind — make it responsive and polished.</li><li>Alpine — add useful interaction without a framework.</li><li>Professional — accessibility, performance, QA, deployment.</li><li>Workflow — turn the stack into a repeatable freelance workflow.</li>
+</ol>
+</section>
+
+<section class="chapter" id="ch1"><div class="kicker">Chapter 1</div><h1>The Website We Are Building</h1>
+<p>Imagine a small business asks for a one-page website. They need a clear introduction, services, photos, trust signals, a way to contact them, and a mobile-friendly experience.</p>
+<pre><code>Header
+  └── Logo + desktop navigation + mobile menu
+Hero
+  └── Headline + supporting text + CTA
+About
+  └── Story + image
+Services
+  └── Three or more cards
+Gallery
+  └── Images + lightbox
+Testimonials
+  └── Social proof
+FAQ
+  └── Expand/collapse questions
+Contact
+  └── Form + contact details
+Footer
+  └── Links + copyright</code></pre>
+<p>Each section is part of one document. Navigation links can jump to section IDs. Keep the project intentionally limited: the goal is to master the workflow, not build a full application.</p>
+<div class="checkpoint"><strong>Checkpoint</strong><ul><li>You can describe the purpose of every section.</li><li>You can sketch the page before writing code.</li></ul></div>
+</section>
+
+<section class="chapter" id="ch2"><div class="kicker">Chapter 2</div><h1>The Browser, HTML, CSS, and JavaScript</h1>
+<p>A browser receives HTML, applies CSS, runs JavaScript, and paints the resulting interface. The three technologies in this book therefore have different jobs.</p>
+<pre><code>HTML:
+&lt;h1&gt;We build better spaces.&lt;/h1&gt;
+
+CSS:
+Makes the heading large, spaced, aligned, and colored.
+
+JavaScript:
+Can react when the user clicks, types, opens, closes, or submits.</code></pre>
+<ul><li>If you are deciding <strong>what an element is</strong>, think HTML.</li><li>If you are deciding <strong>how it looks</strong>, think CSS/Tailwind.</li><li>If you are deciding <strong>how it reacts</strong>, think JavaScript/Alpine.</li></ul>
+<p>Tailwind is a utility-first way of authoring CSS. Alpine is a lightweight way of adding behavior directly in HTML.</p>
+</section>
+
+<section class="chapter" id="ch3"><div class="kicker">Chapter 3</div><h1>Create the Project</h1>
+<pre><code>dulla-site/
+├── index.html
+├── images/
+└── README.md</code></pre>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Your Business Name&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, world.&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>The viewport meta tag is essential for responsive layouts. Start simple so the tooling does not hide what the browser is doing.</p>
+<div class="checkpoint"><strong>Checkpoint</strong><ul><li>The page opens in a browser.</li><li>The title appears in the tab.</li><li>The viewport meta tag is present.</li></ul></div>
+</section>
+
+<section class="chapter" id="ch4"><div class="kicker">Chapter 4</div><h1>Semantic HTML and Page Structure</h1>
+<pre><code>&lt;header&gt;...&lt;/header&gt;
+&lt;main&gt;
+  &lt;section id="hero"&gt;...&lt;/section&gt;
+  &lt;section id="about"&gt;...&lt;/section&gt;
+  &lt;section id="services"&gt;...&lt;/section&gt;
+  &lt;section id="gallery"&gt;...&lt;/section&gt;
+  &lt;section id="faq"&gt;...&lt;/section&gt;
+  &lt;section id="contact"&gt;...&lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+<p>Start with meaning, not styling. Semantic elements tell the browser and assistive technology what each region represents.</p>
+<ul><li>Use headings in a logical order.</li><li>Use an <code>&lt;a&gt;</code> when the user is going somewhere.</li><li>Use a <code>&lt;button&gt;</code> when the user triggers an action.</li><li>Use meaningful alt text for informative images.</li></ul>
+<pre><code>&lt;img src="images/team.jpg"
+     alt="Our team standing outside the studio"&gt;</code></pre>
+</section>
+
+<section class="chapter" id="ch5"><div class="kicker">Chapter 5</div><h1>Navigation and the Hero</h1>
+<pre><code>&lt;header&gt;
+  &lt;nav aria-label="Main navigation"&gt;
+    &lt;a href="#hero"&gt;Brand&lt;/a&gt;
+    &lt;div&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt;
+      &lt;a href="#services"&gt;Services&lt;/a&gt;
+      &lt;a href="#gallery"&gt;Gallery&lt;/a&gt;
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;button type="button"&gt;Menu&lt;/button&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre>
+<pre><code>&lt;section id="hero"&gt;
+  &lt;div&gt;
+    &lt;p&gt;YOUR BUSINESS&lt;/p&gt;
+    &lt;h1&gt;Make your first impression count.&lt;/h1&gt;
+    &lt;p&gt;A short explanation of what you offer and why it matters.&lt;/p&gt;
+    &lt;a href="#contact"&gt;Get Started&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<p>The hero should answer three questions quickly: <strong>What is this? Why should I care? What should I do next?</strong></p>
+</section>
+
+<section class="chapter" id="ch6"><div class="kicker">Chapter 6</div><h1>Sections, Cards, and Content</h1>
+<pre><code>&lt;section id="services"&gt;
+  &lt;h2&gt;What we offer&lt;/h2&gt;
+  &lt;article&gt;
+    &lt;h3&gt;Service One&lt;/h3&gt;
+    &lt;p&gt;A concise description.&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article&gt;
+    &lt;h3&gt;Service Two&lt;/h3&gt;
+    &lt;p&gt;A concise description.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</code></pre>
+<p>A brochure site is mostly repeated patterns. Build one card correctly, then repeat the structure. Use real content early because placeholder text can hide layout problems.</p>
+</section>
+
+<section class="chapter" id="ch7"><div class="kicker">Chapter 7</div><h1>Tailwind's Utility Mindset</h1>
+<pre><code>&lt;section class="mx-auto max-w-6xl px-6 py-16 text-center"&gt;
+  ...
+&lt;/section&gt;</code></pre>
+<p>Read a Tailwind class list as a sentence: <code>max-w-6xl</code> limits content width, <code>mx-auto</code> centers it, <code>px-6</code> adds horizontal breathing room, and <code>py-16</code> adds vertical space.</p>
+<pre><code>Layout:      block flex grid hidden relative absolute
+Flex:        flex-col flex-row items-center justify-between gap-6
+Spacing:     p-6 px-6 py-16 mt-4 mb-8
+Sizing:      w-full max-w-xl min-h-screen
+Typography:  text-sm text-4xl font-bold leading-tight
+Color:       bg-white text-gray-900
+Border:      border rounded-xl
+Effects:     shadow-lg opacity-80
+Images:      object-cover aspect-video</code></pre>
+</section>
+
+<section class="chapter" id="ch8"><div class="kicker">Chapter 8</div><h1>Containers, Spacing, and Typography</h1>
+<pre><code>&lt;section class="py-16 md:py-24"&gt;
+  &lt;div class="mx-auto max-w-6xl px-6"&gt;
+    ...
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<pre><code>&lt;h1 class="text-4xl font-bold leading-tight md:text-6xl"&gt;
+  Make your first impression count.
+&lt;/h1&gt;
+&lt;p class="mt-6 max-w-2xl text-lg leading-8 text-gray-600"&gt;
+  Supporting copy explains the value without competing with the headline.
+&lt;/p&gt;</code></pre>
+<p>Professional pages usually repeat a small number of spacing and width decisions. Consistency is more valuable than collecting dozens of visual tricks.</p>
+</section>
+
+<section class="chapter" id="ch9"><div class="kicker">Chapter 9</div><h1>Flexbox and Grid</h1>
+<pre><code>&lt;!-- Navigation --&gt;
+&lt;div class="flex items-center justify-between gap-6"&gt;
+
+&lt;!-- Three cards --&gt;
+&lt;div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+<p>Use flex for one-dimensional arrangements and grid when you are thinking in rows and columns. Start with <code>flex</code>, <code>flex-col</code>, <code>flex-row</code>, <code>items-center</code>, <code>justify-between</code>, <code>gap</code>, <code>grid</code>, and responsive column utilities.</p>
+</section>
+
+<section class="chapter" id="ch10"><div class="kicker">Chapter 10</div><h1>Responsive Design: Mobile First</h1>
+<p>Tailwind's responsive system is mobile-first. Unprefixed utilities apply by default; variants such as <code>md:</code> and <code>lg:</code> apply at larger breakpoints.</p>
+<pre><code>&lt;!-- One column by default; three on large screens --&gt;
+&lt;div class="grid grid-cols-1 gap-6 lg:grid-cols-3"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Stacked by default; side-by-side on medium screens --&gt;
+&lt;div class="flex flex-col gap-8 md:flex-row"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+<div class="note"><strong>Important:</strong> <code>sm:</code> does not mean “mobile.” It means “at the small breakpoint and above.” Mobile is the unprefixed default.</div>
+<p>Build the narrow layout first. Then ask what changes when there is more room.</p>
+</section>
+
+<section class="chapter" id="ch11"><div class="kicker">Chapter 11</div><h1>Images, Backgrounds, Borders, and Effects</h1>
+<pre><code>&lt;img class="h-72 w-full rounded-2xl object-cover"
+     src="images/studio.jpg"
+     alt="Interior of the studio"&gt;</code></pre>
+<pre><code>&lt;div class="relative overflow-hidden rounded-3xl"&gt;
+  &lt;img class="h-[28rem] w-full object-cover"
+       src="images/hero.jpg" alt=""&gt;
+  &lt;div class="absolute inset-0 bg-black/40"&gt;&lt;/div&gt;
+  &lt;div class="absolute inset-0 flex items-center"&gt;
+    &lt;div class="p-8 text-white md:p-16"&gt;
+      &lt;h1 class="text-4xl font-bold md:text-6xl"&gt;Your headline&lt;/h1&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Use <code>object-cover</code> as a common starting point for image crops. Optimize real image files rather than assuming CSS can fix oversized downloads.</p>
+</section>
+
+<section class="chapter" id="ch12"><div class="kicker">Chapter 12</div><h1>Alpine: State and Events</h1>
+<pre><code>&lt;div x-data="{ open: false }"&gt;
+  &lt;button @click="open = !open"&gt;Menu&lt;/button&gt;
+  &lt;div x-show="open"&gt;Menu content&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p><code>x-data</code> creates local state. <code>@click</code> listens for an event. <code>x-show</code> reacts to state. That is the core Alpine loop: <strong>state changes → interface responds.</strong></p>
+<pre><code>x-data       create component state
+x-show       show/hide
+x-if         conditionally create content
+x-on / @     listen for events
+x-bind / :   bind attributes
+x-model      connect inputs to state
+x-text       render text
+x-for        repeat a template
+x-transition animate visibility changes
+$refs        reference an element
+$dispatch    communicate with another component</code></pre>
+</section>
+
+<section class="chapter" id="ch13"><div class="kicker">Chapter 13</div><h1>The Mobile Navigation</h1>
+<pre><code>&lt;nav x-data="{ open: false }"
+     class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"&gt;
+  &lt;a href="#hero" class="font-bold"&gt;Brand&lt;/a&gt;
+
+  &lt;div class="hidden items-center gap-6 md:flex"&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#gallery"&gt;Gallery&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;button type="button" class="md:hidden"
+          @click="open = !open"
+          :aria-expanded="open"
+          aria-controls="mobile-menu"&gt;
+    Menu
+  &lt;/button&gt;
+
+  &lt;div id="mobile-menu" x-show="open"
+       @click.outside="open = false"
+       class="absolute left-0 right-0 top-full border-b bg-white p-6 md:hidden"&gt;
+    ...
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre>
+<p>Tailwind controls when desktop/mobile versions appear. Alpine controls whether the mobile menu is open. Each tool stays in its lane.</p>
+<div class="checkpoint"><strong>Checkpoint</strong><ul><li>Desktop navigation appears at the intended breakpoint.</li><li>The mobile menu toggles.</li><li>Clicking outside closes it.</li><li>The button exposes <code>aria-expanded</code>.</li></ul></div>
+</section>
+
+<section class="chapter" id="ch14"><div class="kicker">Chapter 14</div><h1>FAQ Accordion and Reusable Patterns</h1>
+<pre><code>&lt;div x-data="{ open: false }" class="border-b py-5"&gt;
+  &lt;button type="button"
+          class="flex w-full items-center justify-between text-left font-semibold"
+          @click="open = !open"
+          :aria-expanded="open"&gt;
+    &lt;span&gt;What services do you offer?&lt;/span&gt;
+    &lt;span x-text="open ? '−' : '+'"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;div x-show="open" x-transition class="pt-4 text-gray-600"&gt;
+    We provide...
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>Keep simple state local. Each accordion item can own its own open/closed state. This is easier to understand than a single giant state object.</p>
+</section>
+
+<section class="chapter" id="ch15"><div class="kicker">Chapter 15</div><h1>Gallery and Modal</h1>
+<pre><code>&lt;div x-data="{
+  selected: null,
+  images: [
+    { src: 'images/one.jpg', alt: 'Team photo' },
+    { src: 'images/two.jpg', alt: 'Workshop' },
+    { src: 'images/three.jpg', alt: 'Studio' }
+  ]
+}"&gt;
+  &lt;div class="grid grid-cols-2 gap-4 md:grid-cols-3"&gt;
+    &lt;template x-for="image in images" :key="image.src"&gt;
+      &lt;button type="button" @click="selected = image"&gt;
+        &lt;img class="aspect-square w-full rounded-xl object-cover"
+             :src="image.src" :alt="image.alt"&gt;
+      &lt;/button&gt;
+    &lt;/template&gt;
+  &lt;/div&gt;
+
+  &lt;div x-show="selected" x-transition
+       class="fixed inset-0 z-50 grid place-items-center bg-black/80 p-6"
+       @keydown.escape.window="selected = null"&gt;
+    &lt;button type="button" class="absolute right-6 top-6 text-white"
+            @click="selected = null"&gt;Close&lt;/button&gt;
+    &lt;img class="max-h-[85vh] max-w-full rounded-xl"
+         :src="selected?.src" :alt="selected?.alt"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<p>This component combines HTML, Tailwind, Alpine state, iteration, events, dynamic attributes, responsive layout, and an overlay. This is the integrated learning model of the book.</p>
+</section>
+
+<section class="chapter" id="ch16"><div class="kicker">Chapter 16</div><h1>Forms, Validation, and UI States</h1>
+<pre><code>&lt;form x-data="{
+  name: '', email: '', message: '',
+  submitted: false, loading: false, error: ''
+}" @submit.prevent="submitted = true"&gt;
+
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" name="name" type="text"
+         x-model="name" required&gt;
+
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input id="email" name="email" type="email"
+         x-model="email" required&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" name="message"
+            x-model="message" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send message&lt;/button&gt;
+
+  &lt;p x-show="submitted"&gt;Thanks! Your message is ready to be processed.&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+<p>The frontend should represent loading, success, and error states. Actually sending data requires a real endpoint or service. Never put private credentials in a static page.</p>
+</section>
+
+<section class="chapter" id="ch17"><div class="kicker">Chapter 17</div><h1>Accessibility</h1>
+<ul><li>Use semantic elements before adding ARIA.</li><li>Every form control needs an associated label.</li><li>Keyboard users must reach interactive controls.</li><li>Focus states must remain visible.</li><li>Buttons should be buttons; links should be links.</li><li>Images need appropriate alternative text.</li><li>Headings should form a logical hierarchy.</li><li>Do not communicate essential information through color alone.</li></ul>
+<p>Put the mouse aside and try to navigate the entire page with Tab, Shift+Tab, Enter, Space, and Escape. If you cannot, investigate why.</p>
+</section>
+
+<section class="chapter" id="ch18"><div class="kicker">Chapter 18</div><h1>Performance and Optimization</h1>
+<p>Performance is not a score you chase blindly. <strong>Measure first, identify the bottleneck, change something, and measure again.</strong></p>
+<pre><code>Measure
+  ↓
+Find the bottleneck
+  ↓
+Change one thing
+  ↓
+Test again
+  ↓
+Keep or revert
+  ↓
+Document the result</code></pre>
+<ul><li>Images much larger than their displayed dimensions.</li><li>Unoptimized image files.</li><li>Too many web fonts or font weights.</li><li>Large third-party scripts.</li><li>Unnecessary JavaScript.</li><li>Hero assets loaded inefficiently.</li></ul>
+<p>A fast brochure site is usually the result of many small, correct decisions rather than one magic trick.</p>
+</section>
+
+<section class="chapter" id="ch19"><div class="kicker">Chapter 19</div><h1>Production QA</h1>
+<p>Local success is not production success. A deployed site can fail because of paths, hosting configuration, missing assets, permissions, caching, or environment differences.</p>
+<h2>Functional</h2><ul><li>Navigation</li><li>Internal/external links</li><li>Forms and validation</li><li>Interactive elements</li><li>Mobile menu</li><li>Touch interactions</li></ul>
+<h2>Visual</h2><ul><li>Mobile</li><li>Tablet</li><li>Desktop</li><li>Large screen</li><li>No overflow</li><li>No broken images</li><li>Spacing/alignment</li></ul>
+<h2>Technical & Security</h2><ul><li>Console checked</li><li>Network errors checked</li><li>Production configuration verified</li><li>No exposed secrets</li><li>Images optimized</li><li>Performance measured</li></ul>
+<h2>Accessibility</h2><ul><li>Keyboard navigation</li><li>Visible focus states</li><li>Form labels</li><li>Alt text</li><li>Logical heading hierarchy</li></ul>
+<div class="note"><strong>Rule:</strong> Skip items that are genuinely not applicable. QA should be evidence-based, not ritualistic.</div>
+</section>
+
+<section class="chapter" id="ch20"><div class="kicker">Chapter 20</div><h1>Git, Deployment, and Final Audit</h1>
+<pre><code>git init
+git add .
+git commit -m "Build initial landing page"
+git branch -M main
+git remote add origin YOUR_REPOSITORY_URL
+git push -u origin main</code></pre>
+<p>Once deployed, open the real public URL. Test it on your phone. Open the console. Click every navigation item. Test expected and unexpected form inputs. Run performance checks again.</p>
+<div class="checkpoint"><strong>Checkpoint</strong><ul><li>Production URL works.</li><li>Repository contains the release.</li><li>You can identify the release commit.</li><li>You tested production rather than assuming local success.</li></ul></div>
+</section>
+
+<section class="chapter" id="ch21"><div class="kicker">Chapter 21</div><h1>From Brief to Finished Website</h1>
+<pre><code>1. Understand the brief
+2. Plan the page
+3. Build semantic HTML
+4. Style with Tailwind
+5. Add Alpine interactions
+6. Make it responsive
+7. Add real content/assets
+8. Validate accessibility
+9. Test production behavior
+10. Measure performance
+11. Fix issues
+12. Deploy
+13. Re-test
+14. Document and hand off</code></pre>
+<p>Technology is only half the job. A repeatable workflow is what makes the result dependable.</p>
+<h2>Questions before development</h2>
+<ul><li>Who is the audience?</li><li>What action should visitors take?</li><li>What content is required?</li><li>What assets does the client have?</li><li>What must be editable later?</li></ul>
+</section>
+
+<section class="chapter" id="ch22"><div class="kicker">Chapter 22</div><h1>Troubleshooting and Debugging</h1>
+<h2>If something is visually wrong</h2>
+<pre><code>1. Inspect the element.
+2. Identify the layout mechanism.
+3. Check width/max-width.
+4. Check padding/margin/gap.
+5. Check breakpoint variants.
+6. Check overflow.
+7. Check positioning and z-index.</code></pre>
+<h2>If Alpine is not working</h2>
+<pre><code>1. Confirm Alpine is loaded.
+2. Check the console.
+3. Check x-data.
+4. Check directive spelling.
+5. Check state names.
+6. Simplify the expression.
+7. Add complexity back one piece at a time.</code></pre>
+<h2>If an image is broken</h2>
+<pre><code>1. Inspect the URL.
+2. Check capitalization.
+3. Check the folder path.
+4. Open the image URL directly.
+5. Check Network.
+6. Check the production path.</code></pre>
+<h2>If the site is slow</h2>
+<pre><code>1. Measure.
+2. Find the biggest resource.
+3. Check images.
+4. Check third-party scripts.
+5. Check fonts.
+6. Check JavaScript.
+7. Re-test after the change.</code></pre>
+<p>Debugging is not avoiding errors. It is becoming good at locating causes.</p>
+</section>
+
+<section class="chapter" id="ch23"><div class="kicker">Chapter 23</div><h1>Working with AI Without Losing Understanding</h1>
+<p>AI tools can accelerate implementation, exploration, debugging, and repetitive work. They do not remove the developer's responsibility for the result.</p>
+<pre><code>Understand the requirement
+        ↓
+Ask for help where useful
+        ↓
+Read the generated code
+        ↓
+Run it
+        ↓
+Test the behavior
+        ↓
+Question anything you cannot explain
+        ↓
+Modify it
+        ↓
+Ship only what you understand</code></pre>
+<p>If an AI-generated component breaks in production, you should be able to trace its structure, state, event flow, and data flow. AI can speed up the work; it should not replace understanding.</p>
+<ul><li>Ask for small components rather than entire applications.</li><li>Give exact constraints: HTML + Tailwind + Alpine.</li><li>Ask why a proposed change fixes the problem.</li><li>Ask for accessible and mobile-first markup.</li><li>Avoid adding complexity without a reason.</li></ul>
+</section>
+
+<section class="chapter" id="ch24"><div class="kicker">Chapter 24</div><h1>Capstone: Rebuild the Site from Scratch</h1>
+<p>Close the book. Build a single-page site for a fictional business. You choose the industry.</p>
+<ul><li>Responsive navbar</li><li>Hero with CTA</li><li>About section</li><li>Three service cards</li><li>Gallery with Alpine lightbox</li><li>Testimonials</li><li>FAQ accordion</li><li>Contact form with validation states</li><li>Footer</li><li>Mobile/tablet/desktop layouts</li><li>Keyboard-accessible interactions</li><li>Optimized images</li><li>Production deployment</li></ul>
+<h2>Constraints</h2><ul><li>HTML + Tailwind CSS + Alpine.js</li><li>No React/Vue/Svelte</li><li>No backend required</li><li>Use real content</li><li>Test the deployed URL</li></ul>
+<h2>Definition of Done</h2>
+<div class="checkpoint"><ul><li>□ Every link works</li><li>□ Mobile menu works</li><li>□ Gallery works</li><li>□ FAQ works</li><li>□ Form behaves correctly</li><li>□ Responsive layouts work</li><li>□ Keyboard navigation is usable</li><li>□ No unexpected console errors</li><li>□ Images are optimized</li><li>□ Performance is measured</li><li>□ Production URL is manually tested</li><li>□ Repository is up to date</li></ul></div>
+<p>If you can complete the capstone without constantly searching for complete solutions, you have moved beyond memorizing the stack. You can use it.</p>
+</section>
+
+<section class="chapter" id="quick"><div class="kicker">Reference</div><h1>Quick Reference</h1>
+<h2>HTML</h2>
+<pre><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;section&gt; &lt;article&gt; &lt;footer&gt;
+&lt;h1&gt; &lt;h2&gt; &lt;h3&gt;
+&lt;p&gt; &lt;a&gt; &lt;button&gt; &lt;img&gt;
+&lt;ul&gt; &lt;ol&gt; &lt;li&gt;
+&lt;form&gt; &lt;label&gt; &lt;input&gt; &lt;textarea&gt; &lt;select&gt;</code></pre>
+<h2>Tailwind</h2>
+<pre><code>Layout:      flex grid block hidden relative absolute
+Flex:        flex-col flex-row items-center justify-between gap-*
+Grid:        grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+Spacing:     p-* px-* py-* m-* mx-auto gap-*
+Sizing:      w-full max-w-* min-h-* aspect-*
+Typography:  text-* font-* leading-* tracking-*
+Appearance:  bg-* text-* border rounded-* shadow-*
+Images:      object-cover object-contain
+Responsive:  sm:* md:* lg:* xl:* 2xl:*</code></pre>
+<h2>Alpine</h2>
+<pre><code>x-data
+x-show
+x-if
+x-on / @click
+x-bind / :
+x-model
+x-text
+x-for
+x-transition
+$refs
+$dispatch</code></pre>
+</section>
+
+<section class="chapter" id="checklist"><div class="kicker">Reference</div><h1>Project Checklist</h1>
+<h2>Before development</h2><ul><li>□ Understand audience</li><li>□ Define primary CTA</li><li>□ List sections</li><li>□ Collect assets</li><li>□ Sketch page</li><li>□ Decide what needs dynamic behavior</li></ul>
+<h2>During development</h2><ul><li>□ Semantic HTML</li><li>□ Mobile-first layout</li><li>□ Consistent containers</li><li>□ Responsive typography</li><li>□ Accessible controls</li><li>□ Simple local Alpine state</li><li>□ Real content</li><li>□ Useful alt text</li></ul>
+<h2>Before launch</h2><ul><li>□ Navigation</li><li>□ Links</li><li>□ Forms</li><li>□ Mobile menu</li><li>□ Gallery/modal</li><li>□ FAQ</li><li>□ Mobile/tablet/desktop</li><li>□ Keyboard/focus</li><li>□ Console/network</li><li>□ Performance</li><li>□ Production configuration</li><li>□ No exposed secrets</li></ul>
+<h2>After deployment</h2><ul><li>□ Manual click-through</li><li>□ Production URL verified</li><li>□ Performance re-tested</li><li>□ Mobile device tested</li><li>□ Repository updated</li><li>□ Screenshots captured if needed</li></ul>
+</section>
+
+<section class="chapter" id="next"><div class="kicker">Reference</div><h1>What to Learn Next</h1>
+<p>Once the capstone feels comfortable, choose the next technology based on the work you want to do.</p>
+<h2>More dynamic websites</h2><ul><li>JavaScript fundamentals</li><li>Fetch/API integration</li><li>Firebase authentication and Firestore</li><li>Cloudinary or another asset/media platform</li></ul>
+<h2>Frontend engineering</h2><ul><li>Modern CSS</li><li>Component architecture</li><li>Testing</li><li>TypeScript</li><li>A framework such as React, Vue, or Svelte</li></ul>
+<h2>Web operations</h2><ul><li>Performance monitoring</li><li>Incident management</li><li>CMS/DAM administration</li><li>Accessibility auditing</li><li>Privacy and security basics</li><li>Documentation and release processes</li></ul>
+<h2>Official References</h2>
+<ul>
+<li><a href="https://tailwindcss.com/docs" target="_blank" rel="noopener">Tailwind CSS Documentation</a></li>
+<li><a href="https://tailwindcss.com/docs/responsive-design" target="_blank" rel="noopener">Tailwind Responsive Design</a></li>
+<li><a href="https://alpinejs.dev/start-here" target="_blank" rel="noopener">Alpine.js Documentation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development" target="_blank" rel="noopener">MDN Web Docs</a></li>
+</ul>
+</section>
+
+</main>
+</div>
+<script>
+const sidebar=document.getElementById('sidebar'), menu=document.getElementById('menuBtn');
+menu.addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('open')));
+
+const theme=document.getElementById('themeBtn');
+const saved=localStorage.getItem('dulla-theme');
+const prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+if(saved){
+  document.documentElement.dataset.theme=saved;
+}else{
+  document.documentElement.dataset.theme=prefersDark?'dark':'light';
+}
+
+function updateThemeButton(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  theme.textContent=dark?'☀':'☾';
+  theme.title=dark?'Switch to light mode':'Switch to dark mode';
+  theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+}
+
+updateThemeButton();
+
+theme.addEventListener('click',()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  localStorage.setItem('dulla-theme',dark?'dark':'light');
+  updateThemeButton();
+});
+
+document.querySelectorAll('pre').forEach(pre=>{
+  const b=document.createElement('button'); b.className='copy'; b.textContent='Copy';
+  b.addEventListener('click',async()=>{
+    await navigator.clipboard.writeText(pre.innerText.replace(/^Copy\n/,''));
+    b.textContent='Copied'; setTimeout(()=>b.textContent='Copy',1200);
+  }); pre.appendChild(b);
+});
+
+const search=document.getElementById('search');
+search.addEventListener('input',()=>{
+  const q=search.value.toLowerCase().trim();
+  document.querySelectorAll('.toc a').forEach(a=>{
+    a.classList.toggle('hidden',q && !a.textContent.toLowerCase().includes(q));
+  });
+});
+
+const progress=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  progress.style.width=(scrollY/(d.scrollHeight-innerHeight)*100)+'%';
+});
+
+const sections=[...document.querySelectorAll('.chapter')];
+const links=[...document.querySelectorAll('.toc a')];
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-20% 0px -65% 0px'});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
