@@ -85,6 +85,145 @@ pre code{padding:0;background:none}
 }
 @media(max-width:520px){h1{font-size:32px}.hero h1{font-size:35px}.header-inner{padding:0 12px}}
 </style>
+
+<style id="book-visuals">
+.diagram{
+  margin:24px 0 30px;
+  padding:24px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+  overflow:auto;
+}
+.diagram-title{
+  font-weight:750;
+  margin-bottom:16px;
+  font-size:14px;
+}
+.stack-diagram{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  min-width:520px;
+}
+.stack-card{
+  padding:18px 14px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:center;
+  background:var(--bg);
+}
+.stack-card strong{display:block;font-size:18px;margin-bottom:4px}
+.stack-card small{color:var(--muted)}
+.stack-arrow{text-align:center;font-size:22px;color:var(--accent);margin:12px 0}
+.flow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  min-width:560px;
+}
+.flow-step{
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--bg);
+  font-weight:650;
+  white-space:nowrap;
+}
+.flow-arrow{color:var(--accent);font-weight:800}
+.browser-diagram{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  min-width:520px;
+}
+.browser-box{
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:var(--bg);
+}
+.browser-result{
+  grid-column:1/-1;
+  text-align:center;
+  padding:17px;
+  border:1px solid var(--accent);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--accent) 8%,var(--bg));
+  font-weight:700;
+}
+.responsive{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  min-width:620px;
+}
+.device{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  background:var(--bg);
+}
+.device-label{text-align:center;font-weight:700;margin-bottom:9px}
+.mini-page{border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.mini-hero{height:35px;background:var(--panel);display:grid;place-items:center;font-size:10px}
+.mini-content{padding:7px;display:grid;gap:5px}
+.mini-card{height:18px;border:1px solid var(--border);border-radius:4px;font-size:8px;display:grid;place-items:center}
+.state-diagram{text-align:center}
+.state-box{
+  display:inline-block;padding:12px 20px;border:1px solid var(--border);
+  border-radius:9px;background:var(--bg);font-family:ui-monospace,monospace
+}
+.state-arrow{display:block;color:var(--accent);font-size:24px;margin:7px}
+.state-action{display:inline-block;padding:7px 12px;border-radius:7px;background:color-mix(in srgb,var(--accent) 10%,var(--bg));color:var(--accent);font-weight:700}
+</style>
+
+
+<style id="tooling-styles">
+.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.tool-card{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:16px}
+.tool-card strong{display:block;margin-bottom:5px}
+.tool-card small{color:var(--muted)}
+.steps{counter-reset:step;display:grid;gap:12px;margin:20px 0}
+.step{counter-increment:step;display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start}
+.step::before{content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800}
+.step-body{border:1px solid var(--border);border-radius:10px;padding:13px;background:var(--panel)}
+.step-body strong{display:block;margin-bottom:4px}
+.callout{border-left:4px solid var(--accent);padding:12px 15px;background:var(--panel);border-radius:0 9px 9px 0;margin:18px 0}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:2px 6px;background:var(--bg);font-size:.9em}
+@media(max-width:700px){.tool-grid{grid-template-columns:1fr}}
+</style>
+
+
+<style id="syntax-highlighting">
+pre code.hl{
+  display:block;
+  overflow-x:auto;
+  padding:18px;
+  line-height:1.65;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:.9rem;
+}
+.hl .tag{color:#e06c75}
+.hl .attr{color:#d19a66}
+.hl .str{color:#98c379}
+.hl .kw{color:#c678dd}
+.hl .fn{color:#61afef}
+.hl .num{color:#d19a66}
+.hl .comment{color:#7f848e;font-style:italic}
+.hl .class{color:#56b6c2}
+.hl .punct{color:var(--muted)}
+[data-theme="dark"] .hl .tag{color:#ff7b8a}
+[data-theme="dark"] .hl .attr{color:#e5b567}
+[data-theme="dark"] .hl .str{color:#b5e890}
+[data-theme="dark"] .hl .kw{color:#d99cff}
+[data-theme="dark"] .hl .fn{color:#79c0ff}
+[data-theme="dark"] .hl .comment{color:#8b949e}
+[data-theme="dark"] .hl .class{color:#7ee2e2}
+</style>
+
 </head>
 <body>
 <header>
@@ -104,6 +243,8 @@ pre code{padding:0;background:none}
   <nav class="toc" id="toc">
     <h3>Start Here</h3>
     <a href="#preface">Preface</a>
+<a href="#toolkit">The Dulla Toolkit</a>
+<a href="#prettier">Formatting with Prettier</a>
     <a href="#toc">Contents</a>
     <h3>Part I — Project & Browser</h3>
     <a href="#ch1">1. The Website</a><a href="#ch2">2. Browser, HTML, CSS & JS</a><a href="#ch3">3. Create the Project</a>
@@ -136,6 +277,154 @@ pre code{padding:0;background:none}
 <p>This is not three manuals glued together. The goal is to learn HTML, Tailwind CSS, and Alpine.js as one working system by building a single-page brochure website from an empty folder to a production deployment.</p>
 <p>The learning model is simple: <strong>build → encounter a problem → learn the smallest concept that solves it → implement → test → move forward.</strong> You do not need to memorize every HTML element, Tailwind utility, or Alpine directive.</p>
 <div class="note"><strong>Mental model:</strong> HTML defines structure and meaning. Tailwind controls appearance and layout. Alpine adds small interactive behaviors. Git/GitHub handles versioning and deployment. QA proves the production site works.</div>
+
+<section id="toolkit">
+<h2>The Dulla Toolkit</h2>
+<p>You do not need dozens of applications to build a brochure site. Start with a small, dependable toolkit and learn what each tool is responsible for.</p>
+
+<div class="tool-grid">
+  <div class="tool-card"><strong>VS Code</strong><small>Your main workspace for writing, organizing, searching, and editing the project.</small></div>
+  <div class="tool-card"><strong>Chrome</strong><small>Your primary browser for running the site and using Developer Tools.</small></div>
+  <div class="tool-card"><strong>Git + GitHub</strong><small>Version control, backup, collaboration, and deployment for static projects.</small></div>
+  <div class="tool-card"><strong>Tailwind CSS</strong><small>Utility classes for layout, spacing, typography, colors, and responsive design.</small></div>
+  <div class="tool-card"><strong>Alpine.js</strong><small>Small interactive behaviors such as menus, tabs, modals, and toggles.</small></div>
+  <div class="tool-card"><strong>PageSpeed Insights</strong><small>Measure real-world and lab performance and identify areas to improve.</small></div>
+</div>
+
+<div class="callout"><strong>Beginner rule:</strong> Do not install everything at once. Learn VS Code, the browser, HTML, Tailwind, and basic Git first. Add other tools when the project actually needs them.</div>
+
+<h3>Setting up VS Code for the first time</h3>
+<p>VS Code is where most of the work happens. You do not need to be an expert in it. For this book, you mainly need to know how to open a folder, create files, edit code, use the integrated terminal, and search your project.</p>
+
+<div class="steps">
+  <div class="step"><div class="step-body"><strong>Install VS Code</strong>Download and install Visual Studio Code for your operating system. Keep the default options unless you have a reason to change them.</div></div>
+  <div class="step"><div class="step-body"><strong>Create a project folder</strong>Make a folder somewhere easy to find, such as <code>my-brochure-site</code>. This folder will contain the entire website.</div></div>
+  <div class="step"><div class="step-body"><strong>Open the folder in VS Code</strong>Open VS Code, choose <strong>File → Open Folder</strong>, and select <code>my-brochure-site</code>. The folder should now appear in the Explorer on the left.</div></div>
+  <div class="step"><div class="step-body"><strong>Create your first file</strong>In Explorer, create <code>index.html</code>. This is normally the entry point for a simple static website.</div></div>
+  <div class="step"><div class="step-body"><strong>Write a tiny test</strong>Start with a simple heading such as <code>&lt;h1&gt;My Website&lt;/h1&gt;</code>. Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>.</div></div>
+  <div class="step"><div class="step-body"><strong>Open the page in Chrome</strong>Find <code>index.html</code> in your project folder and open it in Chrome. You should see your heading. This confirms that your basic development loop works.</div></div>
+  <div class="step"><div class="step-body"><strong>Open the integrated terminal</strong>In VS Code, choose <strong>Terminal → New Terminal</strong>. The terminal lets you run development commands without leaving the editor.</div></div>
+  <div class="step"><div class="step-body"><strong>Learn the Explorer</strong>The Explorer is your project map. Create folders such as <code>assets</code> for images and <code>js</code> only when the project needs them. Avoid creating folders just for the sake of structure.</div></div>
+  <div class="step"><div class="step-body"><strong>Learn project search</strong>Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> to search across the entire project. This becomes extremely useful when troubleshooting a class name, text string, or function.</div></div>
+  <div class="step"><div class="step-body"><strong>Use the browser alongside VS Code</strong>Keep Chrome and VS Code open together. Edit → save → refresh → inspect. This simple loop is the foundation of frontend development.</div></div>
+</div>
+
+<h3>A beginner's first project structure</h3>
+<pre><code class="hl language-text">my-brochure-site/
+├── index.html
+├── assets/
+│   ├── images/
+│   └── icons/
+└── README.md</code></pre>
+
+<p>For a simple brochure site, this is enough. You can add CSS, JavaScript, components, or build tooling later if the project grows.</p>
+
+<h3>The browser + VS Code feedback loop</h3>
+<div class="diagram">
+  <div class="flow">
+    <span class="flow-step">Edit in VS Code</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Save</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Refresh Chrome</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Inspect</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Fix</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Repeat</span>
+  </div>
+</div>
+
+<h3>Chrome DevTools: the first things to learn</h3>
+<div class="steps">
+  <div class="step"><div class="step-body"><strong>Elements</strong>Inspect HTML and see which CSS classes are affecting an element.</div></div>
+  <div class="step"><div class="step-body"><strong>Console</strong>Look for JavaScript errors and warnings. An unexpected red error is worth investigating before shipping.</div></div>
+  <div class="step"><div class="step-body"><strong>Network</strong>Check whether images, fonts, scripts, and other files are loading successfully and how long they take.</div></div>
+  <div class="step"><div class="step-body"><strong>Device toolbar</strong>Test mobile layouts and different viewport sizes before declaring a page responsive.</div></div>
+</div>
+
+<div class="callout"><strong>Do not fear errors.</strong> A useful developer workflow is not "never see an error." It is "notice the error, understand what caused it, fix it, and test again."</div>
+
+<h3>VS Code shortcuts worth learning</h3>
+<table>
+<thead><tr><th>Shortcut</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Quickly find and open a file</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td><td>Search the whole project</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Open the Command Palette</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>`</kbd></td><td>Toggle the integrated terminal</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Move a line up or down</td></tr>
+</tbody>
+</table>
+
+<h3>Recommended VS Code extensions</h3>
+<p>Extensions are optional. Do not turn VS Code into a collection of extensions before you understand the editor itself.</p>
+<ul>
+<li><strong>Live Server</strong> — useful for quickly previewing static HTML while editing.</li>
+<li><strong>Tailwind CSS IntelliSense</strong> — helpful autocomplete and class information when working with Tailwind.</li>
+<li><strong>Prettier</strong> — automatically formats code consistently.</li>
+<li><strong>GitLens</strong> — useful later when you want more Git history and blame information inside VS Code.</li>
+</ul>
+
+<div class="callout"><strong>Recommended learning order:</strong> VS Code → HTML → browser DevTools → Tailwind → Alpine → Git/GitHub → performance tools. This keeps the tooling from becoming a distraction from actually learning how websites work.</div>
+</section>
+
+<section id="prettier">
+<h2>Formatting with Prettier</h2>
+<p>Prettier is the formatter we use to keep the codebase readable and consistent. It supports the web languages used in this book, including HTML, CSS, JavaScript, JSON, and Markdown. Prettier is a formatter—not a debugger or a replacement for QA.</p>
+
+<div class="callout"><strong>Why use it?</strong> Instead of manually fixing indentation, line breaks, and spacing, let Prettier handle the formatting so you can spend your attention on structure, behavior, accessibility, and the actual user experience.</div>
+
+<h3>Install the VS Code extension</h3>
+<div class="steps">
+  <div class="step"><div class="step-body"><strong>Open Extensions</strong> In VS Code, click the Extensions icon on the left or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd>.</div></div>
+  <div class="step"><div class="step-body"><strong>Search for “Prettier - Code formatter”</strong> Install the extension published by <strong>Prettier</strong>. This is the official VS Code integration documented by the Prettier project.</div></div>
+  <div class="step"><div class="step-body"><strong>Set it as your default formatter</strong> Open the Command Palette with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>, choose <strong>Format Document With...</strong>, then <strong>Configure Default Formatter</strong>, and select Prettier.</div></div>
+  <div class="step"><div class="step-body"><strong>Turn on Format on Save</strong> In VS Code Settings, search for <code>format on save</code> and enable <strong>Editor: Format On Save</strong>. Prettier recommends running from the editor, including on save.</div></div>
+</div>
+
+<h3>What the workflow feels like</h3>
+<div class="diagram">
+  <div class="flow">
+    <span class="flow-step">Write messy code</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Save</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Prettier formats it</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Review</span><span class="flow-arrow">→</span>
+    <span class="flow-step">Test</span>
+  </div>
+</div>
+
+<h3>Before and after</h3>
+<pre><code>&lt;section class="mx-auto max-w-6xl px-4 py-12"&gt;&lt;h1 class="text-4xl font-bold"&gt;Welcome&lt;/h1&gt;&lt;p&gt;Build something useful.&lt;/p&gt;&lt;/section&gt;</code></pre>
+
+<p>After formatting, the same code becomes easier to scan and edit:</p>
+
+<pre><code>&lt;section class="mx-auto max-w-6xl px-4 py-12"&gt;
+  &lt;h1 class="text-4xl font-bold"&gt;Welcome&lt;/h1&gt;
+  &lt;p&gt;Build something useful.&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+
+<h3>Project-level setup</h3>
+<p>For a real project, install Prettier locally rather than relying only on the editor extension. This makes the project's formatter version explicit and reproducible. The official documentation recommends a local installation with an exact version.</p>
+
+<pre><code>npm install --save-dev --save-exact prettier</code></pre>
+
+<p>Then create a minimal configuration file:</p>
+
+<pre><code>{}</code></pre>
+
+<p>Save it as <code>.prettierrc</code>. You can then format the project from the terminal:</p>
+
+<pre><code>npx prettier . --write</code></pre>
+
+<p>And check whether files are already formatted without changing them:</p>
+
+<pre><code>npx prettier . --check</code></pre>
+
+<p>The key distinction is simple: <strong>Prettier formats code; QA checks whether the website actually works.</strong> Prettier does not replace browser testing, accessibility checks, performance testing, or debugging.</p>
+
+<div class="callout"><strong>Dulla workflow:</strong> Write → Format → Preview → Inspect → Test → Fix → Commit. Formatting is part of the development loop, not the final QA step.</div>
+</section>
+
+
+
 <h2>The Finished Project</h2>
 <ul><li>Responsive navigation with a mobile menu</li><li>Hero section and CTA</li><li>About/story section</li><li>Services/features grid</li><li>Image gallery</li><li>Testimonials/social proof</li><li>FAQ accordion</li><li>Contact/inquiry form</li><li>Accessibility and performance checks</li><li>Production deployment and final QA</li></ul>
 </section>
@@ -150,7 +439,7 @@ pre code{padding:0;background:none}
 
 <section class="chapter" id="ch1"><div class="kicker">Chapter 1</div><h1>The Website We Are Building</h1>
 <p>Imagine a small business asks for a one-page website. They need a clear introduction, services, photos, trust signals, a way to contact them, and a mobile-friendly experience.</p>
-<pre><code>Header
+<pre><code class="hl language-text">Header
   └── Logo + desktop navigation + mobile menu
 Hero
   └── Headline + supporting text + CTA
@@ -174,8 +463,20 @@ Footer
 
 <section class="chapter" id="ch2"><div class="kicker">Chapter 2</div><h1>The Browser, HTML, CSS, and JavaScript</h1>
 <p>A browser receives HTML, applies CSS, runs JavaScript, and paints the resulting interface. The three technologies in this book therefore have different jobs.</p>
-<pre><code>HTML:
-&lt;h1&gt;We build better spaces.&lt;/h1&gt;
+<div class="diagram">
+  <div class="diagram-title">What happens between your code and the screen</div>
+  
+<div class="browser-diagram">
+  <div class="browser-box"><strong>HTML</strong><br><small>Creates the document structure and content.</small></div>
+  <div class="browser-box"><strong>CSS / Tailwind</strong><br><small>Controls layout, spacing, typography and visual appearance.</small></div>
+  <div class="browser-box"><strong>JavaScript / Alpine</strong><br><small>Responds to clicks, input, state changes and other events.</small></div>
+  <div class="browser-box"><strong>Browser</strong><br><small>Combines the document, styles and behavior.</small></div>
+  <div class="browser-result">Rendered interface → pixels the user sees</div>
+</div>
+
+</div>
+<pre><code class="hl language-html">HTML:
+&lt;<span <span class="attr">class</span>="tag">h1</span>&gt;We build better spaces.&lt;/<span <span class="attr">class</span>="tag">h1</span>&gt;
 
 CSS:
 Makes the heading large, spaced, aligned, and colored.
@@ -187,162 +488,186 @@ Can react when the user clicks, types, opens, closes, or submits.</code></pre>
 </section>
 
 <section class="chapter" id="ch3"><div class="kicker">Chapter 3</div><h1>Create the Project</h1>
-<pre><code>dulla-site/
+<pre><code class="hl language-text">dulla-site/
 ├── index.html
 ├── images/
 └── README.md</code></pre>
-<pre><code>&lt;!doctype html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="utf-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;Your Business Name&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;Hello, world.&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
+<pre><code class="hl language-html">&lt;!doctype html&gt;
+&lt;<span <span class="attr">class</span>="tag">html</span> <span class="attr">lang</span>=<span class="str">"en"</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">head</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">meta</span> <span class="attr">charset</span>=<span class="str">"utf-8"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">meta</span> <span class="attr">name</span>=<span class="str">"viewport"</span> <span class="attr">content</span>=<span class="str">"width=device-width, initial-scale=1.0"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">title</span>&gt;Your Business Name&lt;/<span <span class="attr">class</span>="tag">title</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">head</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">body</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">h1</span>&gt;Hello, world.&lt;/<span <span class="attr">class</span>="tag">h1</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">body</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">html</span>&gt;</code></pre>
 <p>The viewport meta tag is essential for responsive layouts. Start simple so the tooling does not hide what the browser is doing.</p>
 <div class="checkpoint"><strong>Checkpoint</strong><ul><li>The page opens in a browser.</li><li>The title appears in the tab.</li><li>The viewport meta tag is present.</li></ul></div>
 </section>
 
 <section class="chapter" id="ch4"><div class="kicker">Chapter 4</div><h1>Semantic HTML and Page Structure</h1>
-<pre><code>&lt;header&gt;...&lt;/header&gt;
-&lt;main&gt;
-  &lt;section id="hero"&gt;...&lt;/section&gt;
-  &lt;section id="about"&gt;...&lt;/section&gt;
-  &lt;section id="services"&gt;...&lt;/section&gt;
-  &lt;section id="gallery"&gt;...&lt;/section&gt;
-  &lt;section id="faq"&gt;...&lt;/section&gt;
-  &lt;section id="contact"&gt;...&lt;/section&gt;
-&lt;/main&gt;
-&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">header</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">header</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">main</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"hero"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"about"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"services"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"gallery"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"faq"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"contact"</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">main</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">footer</span>&gt;...&lt;/<span <span class="attr">class</span>="tag">footer</span>&gt;</code></pre>
 <p>Start with meaning, not styling. Semantic elements tell the browser and assistive technology what each region represents.</p>
 <ul><li>Use headings in a logical order.</li><li>Use an <code>&lt;a&gt;</code> when the user is going somewhere.</li><li>Use a <code>&lt;button&gt;</code> when the user triggers an action.</li><li>Use meaningful alt text for informative images.</li></ul>
-<pre><code>&lt;img src="images/team.jpg"
-     alt="Our team standing outside the studio"&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">img</span> <span class="attr">src</span>=<span class="str">"images/team.jpg"</span>
+     <span class="attr">alt</span>=<span class="str">"Our team standing outside the studio"</span>&gt;</code></pre>
 </section>
 
 <section class="chapter" id="ch5"><div class="kicker">Chapter 5</div><h1>Navigation and the Hero</h1>
-<pre><code>&lt;header&gt;
-  &lt;nav aria-label="Main navigation"&gt;
-    &lt;a href="#hero"&gt;Brand&lt;/a&gt;
-    &lt;div&gt;
-      &lt;a href="#about"&gt;About&lt;/a&gt;
-      &lt;a href="#services"&gt;Services&lt;/a&gt;
-      &lt;a href="#gallery"&gt;Gallery&lt;/a&gt;
-      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
-    &lt;/div&gt;
-    &lt;button type="button"&gt;Menu&lt;/button&gt;
-  &lt;/nav&gt;
-&lt;/header&gt;</code></pre>
-<pre><code>&lt;section id="hero"&gt;
-  &lt;div&gt;
-    &lt;p&gt;YOUR BUSINESS&lt;/p&gt;
-    &lt;h1&gt;Make your first impression count.&lt;/h1&gt;
-    &lt;p&gt;A short explanation of what you offer and why it matters.&lt;/p&gt;
-    &lt;a href="#contact"&gt;Get Started&lt;/a&gt;
-  &lt;/div&gt;
-&lt;/section&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">header</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">nav</span> <span class="attr">aria-label</span>=<span class="str">"Main navigation"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#hero"</span>&gt;Brand&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">div</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#about"</span>&gt;About&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#services"</span>&gt;Services&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#gallery"</span>&gt;Gallery&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#contact"</span>&gt;Contact&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+    &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"button"</span>&gt;Menu&lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">nav</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">header</span>&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"hero"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">p</span>&gt;YOUR BUSINESS&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">h1</span>&gt;Make your first impression count.&lt;/<span <span class="attr">class</span>="tag">h1</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">p</span>&gt;A short explanation of what you offer and why it matters.&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#contact"</span>&gt;Get Started&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;</code></pre>
 <p>The hero should answer three questions quickly: <strong>What is this? Why should I care? What should I do next?</strong></p>
 </section>
 
 <section class="chapter" id="ch6"><div class="kicker">Chapter 6</div><h1>Sections, Cards, and Content</h1>
-<pre><code>&lt;section id="services"&gt;
-  &lt;h2&gt;What we offer&lt;/h2&gt;
-  &lt;article&gt;
-    &lt;h3&gt;Service One&lt;/h3&gt;
-    &lt;p&gt;A concise description.&lt;/p&gt;
-  &lt;/article&gt;
-  &lt;article&gt;
-    &lt;h3&gt;Service Two&lt;/h3&gt;
-    &lt;p&gt;A concise description.&lt;/p&gt;
-  &lt;/article&gt;
-&lt;/section&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">id</span>=<span class="str">"services"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">h2</span>&gt;What we offer&lt;/<span <span class="attr">class</span>="tag">h2</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">article</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">h3</span>&gt;Service One&lt;/<span <span class="attr">class</span>="tag">h3</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">p</span>&gt;A concise description.&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">article</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">article</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">h3</span>&gt;Service Two&lt;/<span <span class="attr">class</span>="tag">h3</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">p</span>&gt;A concise description.&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">article</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;</code></pre>
 <p>A brochure site is mostly repeated patterns. Build one card correctly, then repeat the structure. Use real content early because placeholder text can hide layout problems.</p>
 </section>
 
 <section class="chapter" id="ch7"><div class="kicker">Chapter 7</div><h1>Tailwind's Utility Mindset</h1>
-<pre><code>&lt;section class="mx-auto max-w-6xl px-6 py-16 text-center"&gt;
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">class</span>=<span class="str">"mx-auto max-w-6xl px-6 py-16 text-center"</span>&gt;
   ...
-&lt;/section&gt;</code></pre>
+&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;</code></pre>
 <p>Read a Tailwind class list as a sentence: <code>max-w-6xl</code> limits content width, <code>mx-auto</code> centers it, <code>px-6</code> adds horizontal breathing room, and <code>py-16</code> adds vertical space.</p>
-<pre><code>Layout:      block flex grid hidden relative absolute
-Flex:        flex-col flex-row items-center justify-between gap-6
-Spacing:     p-6 px-6 py-16 mt-4 mb-8
+<pre><code class="hl language-text">Layout:      block flex grid hidden relative absolute
+Flex:        flex-col flex-row items-center justify-between gap-<span class="num">6</span>
+Spacing:     p-<span class="num">6</span> px-<span class="num">6</span> py-<span class="num">16</span> mt-<span class="num">4</span> mb-<span class="num">8</span>
 Sizing:      w-full max-w-xl min-h-screen
 Typography:  text-sm text-4xl font-bold leading-tight
-Color:       bg-white text-gray-900
+Color:       bg-white text-gray-<span class="num">900</span>
 Border:      border rounded-xl
-Effects:     shadow-lg opacity-80
+Effects:     shadow-lg opacity-<span class="num">80</span>
 Images:      object-cover aspect-video</code></pre>
 </section>
 
 <section class="chapter" id="ch8"><div class="kicker">Chapter 8</div><h1>Containers, Spacing, and Typography</h1>
-<pre><code>&lt;section class="py-16 md:py-24"&gt;
-  &lt;div class="mx-auto max-w-6xl px-6"&gt;
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">section</span> <span class="attr">class</span>=<span class="str">"py-16 md:py-24"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"mx-auto max-w-6xl px-6"</span>&gt;
     ...
-  &lt;/div&gt;
-&lt;/section&gt;</code></pre>
-<pre><code>&lt;h1 class="text-4xl font-bold leading-tight md:text-6xl"&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">section</span>&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">h1</span> <span class="attr">class</span>=<span class="str">"text-4xl font-bold leading-tight md:text-6xl"</span>&gt;
   Make your first impression count.
-&lt;/h1&gt;
-&lt;p class="mt-6 max-w-2xl text-lg leading-8 text-gray-600"&gt;
+&lt;/<span <span class="attr">class</span>="tag">h1</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">p</span> <span class="attr">class</span>=<span class="str">"mt-6 max-w-2xl text-lg leading-8 text-gray-600"</span>&gt;
   Supporting copy explains the value without competing with the headline.
-&lt;/p&gt;</code></pre>
+&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;</code></pre>
 <p>Professional pages usually repeat a small number of spacing and width decisions. Consistency is more valuable than collecting dozens of visual tricks.</p>
 </section>
 
 <section class="chapter" id="ch9"><div class="kicker">Chapter 9</div><h1>Flexbox and Grid</h1>
-<pre><code>&lt;!-- Navigation --&gt;
-&lt;div class="flex items-center justify-between gap-6"&gt;
+<pre><code class="hl language-html"><span class="comment">&lt;!-- Navigation --&gt;</span>
+&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"flex items-center justify-between gap-6"</span>&gt;
 
-&lt;!-- Three cards --&gt;
-&lt;div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"&gt;
+<span class="comment">&lt;!-- Three cards --&gt;</span>
+&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"grid gap-6 md:grid-cols-2 lg:grid-cols-3"</span>&gt;
   ...
-&lt;/div&gt;</code></pre>
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <p>Use flex for one-dimensional arrangements and grid when you are thinking in rows and columns. Start with <code>flex</code>, <code>flex-col</code>, <code>flex-row</code>, <code>items-center</code>, <code>justify-between</code>, <code>gap</code>, <code>grid</code>, and responsive column utilities.</p>
 </section>
 
 <section class="chapter" id="ch10"><div class="kicker">Chapter 10</div><h1>Responsive Design: Mobile First</h1>
-<p>Tailwind's responsive system is mobile-first. Unprefixed utilities apply by default; variants such as <code>md:</code> and <code>lg:</code> apply at larger breakpoints.</p>
-<pre><code>&lt;!-- One column by default; three on large screens --&gt;
-&lt;div class="grid grid-cols-1 gap-6 lg:grid-cols-3"&gt;
-  ...
-&lt;/div&gt;
 
-&lt;!-- Stacked by default; side-by-side on medium screens --&gt;
-&lt;div class="flex flex-col gap-8 md:flex-row"&gt;
+<div class="diagram">
+  <div class="diagram-title">One page, three layout situations</div>
+  
+<div class="responsive">
+  <div class="device"><div class="device-label">Mobile</div><div class="mini-page"><div class="mini-hero">Hero</div><div class="mini-content"><div class="mini-card">Card</div><div class="mini-card">Card</div><div class="mini-card">Card</div></div></div></div>
+  <div class="device"><div class="device-label">Tablet</div><div class="mini-page"><div class="mini-hero">Hero</div><div class="mini-content" style="grid-template-columns:1fr 1fr"><div class="mini-card">Card</div><div class="mini-card">Card</div><div class="mini-card">Card</div></div></div></div>
+  <div class="device"><div class="device-label">Desktop</div><div class="mini-page"><div class="mini-hero">Hero</div><div class="mini-content" style="grid-template-columns:repeat(3,1fr)"><div class="mini-card">Card</div><div class="mini-card">Card</div><div class="mini-card">Card</div></div></div></div>
+</div>
+
+</div><p>Tailwind's responsive system is mobile-first. Unprefixed utilities apply by default; variants such as <code>md:</code> and <code>lg:</code> apply at larger breakpoints.</p>
+<pre><code class="hl language-html"><span class="comment">&lt;!-- One column by default; three on large screens --&gt;</span>
+&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"grid grid-cols-1 gap-6 lg:grid-cols-3"</span>&gt;
   ...
-&lt;/div&gt;</code></pre>
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+
+<span class="comment">&lt;!-- Stacked by default; side-by-side on medium screens --&gt;</span>
+&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"flex flex-col gap-8 md:flex-row"</span>&gt;
+  ...
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <div class="note"><strong>Important:</strong> <code>sm:</code> does not mean “mobile.” It means “at the small breakpoint and above.” Mobile is the unprefixed default.</div>
 <p>Build the narrow layout first. Then ask what changes when there is more room.</p>
 </section>
 
 <section class="chapter" id="ch11"><div class="kicker">Chapter 11</div><h1>Images, Backgrounds, Borders, and Effects</h1>
-<pre><code>&lt;img class="h-72 w-full rounded-2xl object-cover"
-     src="images/studio.jpg"
-     alt="Interior of the studio"&gt;</code></pre>
-<pre><code>&lt;div class="relative overflow-hidden rounded-3xl"&gt;
-  &lt;img class="h-[28rem] w-full object-cover"
-       src="images/hero.jpg" alt=""&gt;
-  &lt;div class="absolute inset-0 bg-black/40"&gt;&lt;/div&gt;
-  &lt;div class="absolute inset-0 flex items-center"&gt;
-    &lt;div class="p-8 text-white md:p-16"&gt;
-      &lt;h1 class="text-4xl font-bold md:text-6xl"&gt;Your headline&lt;/h1&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">img</span> <span class="attr">class</span>=<span class="str">"h-72 w-full rounded-2xl object-cover"</span>
+     <span class="attr">src</span>=<span class="str">"images/studio.jpg"</span>
+     <span class="attr">alt</span>=<span class="str">"Interior of the studio"</span>&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"relative overflow-hidden rounded-3xl"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">img</span> <span class="attr">class</span>=<span class="str">"h-[28rem] w-full object-cover"</span>
+       <span class="attr">src</span>=<span class="str">"images/hero.jpg"</span> <span class="attr">alt</span>=<span class="str">""</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"absolute inset-0 bg-black/40"</span>&gt;&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"absolute inset-0 flex items-center"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"p-8 text-white md:p-16"</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">h1</span> <span class="attr">class</span>=<span class="str">"text-4xl font-bold md:text-6xl"</span>&gt;Your headline&lt;/<span <span class="attr">class</span>="tag">h1</span>&gt;
+    &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <p>Use <code>object-cover</code> as a common starting point for image crops. Optimize real image files rather than assuming CSS can fix oversized downloads.</p>
 </section>
 
 <section class="chapter" id="ch12"><div class="kicker">Chapter 12</div><h1>Alpine: State and Events</h1>
-<pre><code>&lt;div x-data="{ open: false }"&gt;
-  &lt;button @click="open = !open"&gt;Menu&lt;/button&gt;
-  &lt;div x-show="open"&gt;Menu content&lt;/div&gt;
-&lt;/div&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-data</span>=<span class="str">"{ open: false }"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">button</span> @click=<span class="str">"open = !open"</span>&gt;Menu&lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-show</span>=<span class="str">"open"</span>&gt;Menu content&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <p><code>x-data</code> creates local state. <code>@click</code> listens for an event. <code>x-show</code> reacts to state. That is the core Alpine loop: <strong>state changes → interface responds.</strong></p>
-<pre><code>x-data       create component state
+<div class="diagram">
+  <div class="diagram-title">Alpine's basic interaction loop</div>
+  
+<div class="state-diagram">
+  <div class="state-box">open = false</div>
+  <span class="state-arrow">↓</span>
+  <span class="state-action">@click</span>
+  <span class="state-arrow">↓</span>
+  <div class="state-box">open = true</div>
+  <span class="state-arrow">↓</span>
+  <div class="state-box">x-show → menu appears</div>
+</div>
+
+</div>
+<pre><code class="hl language-text">x-data       create component state
 x-show       show/hide
 x-if         conditionally create content
 x-on / @     listen for events
@@ -356,103 +681,103 @@ $dispatch    communicate with another component</code></pre>
 </section>
 
 <section class="chapter" id="ch13"><div class="kicker">Chapter 13</div><h1>The Mobile Navigation</h1>
-<pre><code>&lt;nav x-data="{ open: false }"
-     class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5"&gt;
-  &lt;a href="#hero" class="font-bold"&gt;Brand&lt;/a&gt;
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">nav</span> <span class="attr">x-data</span>=<span class="str">"{ open: false }"</span>
+     <span class="attr">class</span>=<span class="str">"mx-auto flex max-w-6xl items-center justify-between px-6 py-5"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#hero"</span> <span class="attr">class</span>=<span class="str">"font-bold"</span>&gt;Brand&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
 
-  &lt;div class="hidden items-center gap-6 md:flex"&gt;
-    &lt;a href="#about"&gt;About&lt;/a&gt;
-    &lt;a href="#services"&gt;Services&lt;/a&gt;
-    &lt;a href="#gallery"&gt;Gallery&lt;/a&gt;
-    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
-  &lt;/div&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"hidden items-center gap-6 md:flex"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#about"</span>&gt;About&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#services"</span>&gt;Services&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#gallery"</span>&gt;Gallery&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">a</span> <span class="attr">href</span>=<span class="str">"#contact"</span>&gt;Contact&lt;/<span <span class="attr">class</span>="tag">a</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
 
-  &lt;button type="button" class="md:hidden"
-          @click="open = !open"
-          :aria-expanded="open"
-          aria-controls="mobile-menu"&gt;
+  &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"button"</span> <span class="attr">class</span>=<span class="str">"md:hidden"</span>
+          @click=<span class="str">"open = !open"</span>
+          <span class="attr">:aria-expanded</span>=<span class="str">"open"</span>
+          <span class="attr">aria-controls</span>=<span class="str">"mobile-menu"</span>&gt;
     Menu
-  &lt;/button&gt;
+  &lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
 
-  &lt;div id="mobile-menu" x-show="open"
-       @click.outside="open = false"
-       class="absolute left-0 right-0 top-full border-b bg-white p-6 md:hidden"&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">id</span>=<span class="str">"mobile-menu"</span> <span class="attr">x-show</span>=<span class="str">"open"</span>
+       @click.outside=<span class="str">"open = false"</span>
+       <span class="attr">class</span>=<span class="str">"absolute left-0 right-0 top-full border-b bg-white p-6 md:hidden"</span>&gt;
     ...
-  &lt;/div&gt;
-&lt;/nav&gt;</code></pre>
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">nav</span>&gt;</code></pre>
 <p>Tailwind controls when desktop/mobile versions appear. Alpine controls whether the mobile menu is open. Each tool stays in its lane.</p>
 <div class="checkpoint"><strong>Checkpoint</strong><ul><li>Desktop navigation appears at the intended breakpoint.</li><li>The mobile menu toggles.</li><li>Clicking outside closes it.</li><li>The button exposes <code>aria-expanded</code>.</li></ul></div>
 </section>
 
 <section class="chapter" id="ch14"><div class="kicker">Chapter 14</div><h1>FAQ Accordion and Reusable Patterns</h1>
-<pre><code>&lt;div x-data="{ open: false }" class="border-b py-5"&gt;
-  &lt;button type="button"
-          class="flex w-full items-center justify-between text-left font-semibold"
-          @click="open = !open"
-          :aria-expanded="open"&gt;
-    &lt;span&gt;What services do you offer?&lt;/span&gt;
-    &lt;span x-text="open ? '−' : '+'"&gt;&lt;/span&gt;
-  &lt;/button&gt;
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-data</span>=<span class="str">"{ open: false }"</span> <span class="attr">class</span>=<span class="str">"border-b py-5"</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"button"</span>
+          <span class="attr">class</span>=<span class="str">"flex w-full items-center justify-between text-left font-semibold"</span>
+          @click=<span class="str">"open = !open"</span>
+          <span class="attr">:aria-expanded</span>=<span class="str">"open"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">span</span>&gt;What services do you offer?&lt;/<span <span class="attr">class</span>="tag">span</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">span</span> <span class="attr">x-text</span>=<span class="str">"open ? '−' : '+'"</span>&gt;&lt;/<span <span class="attr">class</span>="tag">span</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
 
-  &lt;div x-show="open" x-transition class="pt-4 text-gray-600"&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-show</span>=<span class="str">"open"</span> x-transition <span class="attr">class</span>=<span class="str">"pt-4 text-gray-600"</span>&gt;
     We provide...
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <p>Keep simple state local. Each accordion item can own its own open/closed state. This is easier to understand than a single giant state object.</p>
 </section>
 
 <section class="chapter" id="ch15"><div class="kicker">Chapter 15</div><h1>Gallery and Modal</h1>
-<pre><code>&lt;div x-data="{
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-data</span>="{
   selected: null,
   images: [
-    { src: 'images/one.jpg', alt: 'Team photo' },
-    { src: 'images/two.jpg', alt: 'Workshop' },
-    { src: 'images/three.jpg', alt: 'Studio' }
+    { src: <span class="str">'images/one.jpg'</span>, alt: <span class="str">'Team photo'</span> },
+    { src: <span class="str">'images/two.jpg'</span>, alt: <span class="str">'Workshop'</span> },
+    { src: <span class="str">'images/three.jpg'</span>, alt: <span class="str">'Studio'</span> }
   ]
 }"&gt;
-  &lt;div class="grid grid-cols-2 gap-4 md:grid-cols-3"&gt;
-    &lt;template x-for="image in images" :key="image.src"&gt;
-      &lt;button type="button" @click="selected = image"&gt;
-        &lt;img class="aspect-square w-full rounded-xl object-cover"
-             :src="image.src" :alt="image.alt"&gt;
-      &lt;/button&gt;
-    &lt;/template&gt;
-  &lt;/div&gt;
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">class</span>=<span class="str">"grid grid-cols-2 gap-4 md:grid-cols-3"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">template</span> <span class="attr">x-for</span>=<span class="str">"image in images"</span> <span class="attr">:key</span>=<span class="str">"image.src"</span>&gt;
+      &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"button"</span> @click=<span class="str">"selected = image"</span>&gt;
+        &lt;<span <span class="attr">class</span>="tag">img</span> <span class="attr">class</span>=<span class="str">"aspect-square w-full rounded-xl object-cover"</span>
+             <span class="attr">:src</span>=<span class="str">"image.src"</span> <span class="attr">:alt</span>=<span class="str">"image.alt"</span>&gt;
+      &lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
+    &lt;/<span <span class="attr">class</span>="tag">template</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
 
-  &lt;div x-show="selected" x-transition
-       class="fixed inset-0 z-50 grid place-items-center bg-black/80 p-6"
-       @keydown.escape.window="selected = null"&gt;
-    &lt;button type="button" class="absolute right-6 top-6 text-white"
-            @click="selected = null"&gt;Close&lt;/button&gt;
-    &lt;img class="max-h-[85vh] max-w-full rounded-xl"
-         :src="selected?.src" :alt="selected?.alt"&gt;
-  &lt;/div&gt;
-&lt;/div&gt;</code></pre>
+  &lt;<span <span class="attr">class</span>="tag">div</span> <span class="attr">x-show</span>=<span class="str">"selected"</span> x-transition
+       <span class="attr">class</span>=<span class="str">"fixed inset-0 z-50 grid place-items-center bg-black/80 p-6"</span>
+       @keydown.escape.window=<span class="str">"selected = null"</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"button"</span> <span class="attr">class</span>=<span class="str">"absolute right-6 top-6 text-white"</span>
+            @click=<span class="str">"selected = null"</span>&gt;Close&lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
+    &lt;<span <span class="attr">class</span>="tag">img</span> <span class="attr">class</span>=<span class="str">"max-h-[85vh] max-w-full rounded-xl"</span>
+         <span class="attr">:src</span>=<span class="str">"selected?.src"</span> <span class="attr">:alt</span>=<span class="str">"selected?.alt"</span>&gt;
+  &lt;/<span <span class="attr">class</span>="tag">div</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">div</span>&gt;</code></pre>
 <p>This component combines HTML, Tailwind, Alpine state, iteration, events, dynamic attributes, responsive layout, and an overlay. This is the integrated learning model of the book.</p>
 </section>
 
 <section class="chapter" id="ch16"><div class="kicker">Chapter 16</div><h1>Forms, Validation, and UI States</h1>
-<pre><code>&lt;form x-data="{
-  name: '', email: '', message: '',
-  submitted: false, loading: false, error: ''
-}" @submit.prevent="submitted = true"&gt;
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">form</span> <span class="attr">x-data</span>="{
+  name: <span class="str">''</span>, email: <span class="str">''</span>, message: <span class="str">''</span>,
+  submitted: false, loading: false, error: <span class="str">''</span>
+}<span class="str">" @submit.prevent="</span>submitted = true"&gt;
 
-  &lt;label for="name"&gt;Name&lt;/label&gt;
-  &lt;input id="name" name="name" type="text"
-         x-model="name" required&gt;
+  &lt;<span <span class="attr">class</span>="tag">label</span> <span class="attr">for</span>=<span class="str">"name"</span>&gt;Name&lt;/<span <span class="attr">class</span>="tag">label</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">input</span> <span class="attr">id</span>=<span class="str">"name"</span> <span class="attr">name</span>=<span class="str">"name"</span> <span class="attr">type</span>=<span class="str">"text"</span>
+         <span class="attr">x-model</span>=<span class="str">"name"</span> required&gt;
 
-  &lt;label for="email"&gt;Email&lt;/label&gt;
-  &lt;input id="email" name="email" type="email"
-         x-model="email" required&gt;
+  &lt;<span <span class="attr">class</span>="tag">label</span> <span class="attr">for</span>=<span class="str">"email"</span>&gt;Email&lt;/<span <span class="attr">class</span>="tag">label</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">input</span> <span class="attr">id</span>=<span class="str">"email"</span> <span class="attr">name</span>=<span class="str">"email"</span> <span class="attr">type</span>=<span class="str">"email"</span>
+         <span class="attr">x-model</span>=<span class="str">"email"</span> required&gt;
 
-  &lt;label for="message"&gt;Message&lt;/label&gt;
-  &lt;textarea id="message" name="message"
-            x-model="message" required&gt;&lt;/textarea&gt;
+  &lt;<span <span class="attr">class</span>="tag">label</span> <span class="attr">for</span>=<span class="str">"message"</span>&gt;Message&lt;/<span <span class="attr">class</span>="tag">label</span>&gt;
+  &lt;<span <span class="attr">class</span>="tag">textarea</span> <span class="attr">id</span>=<span class="str">"message"</span> <span class="attr">name</span>=<span class="str">"message"</span>
+            <span class="attr">x-model</span>=<span class="str">"message"</span> required&gt;&lt;/<span <span class="attr">class</span>="tag">textarea</span>&gt;
 
-  &lt;button type="submit"&gt;Send message&lt;/button&gt;
+  &lt;<span <span class="attr">class</span>="tag">button</span> <span class="attr">type</span>=<span class="str">"submit"</span>&gt;Send message&lt;/<span <span class="attr">class</span>="tag">button</span>&gt;
 
-  &lt;p x-show="submitted"&gt;Thanks! Your message is ready to be processed.&lt;/p&gt;
-&lt;/form&gt;</code></pre>
+  &lt;<span <span class="attr">class</span>="tag">p</span> <span class="attr">x-show</span>=<span class="str">"submitted"</span>&gt;Thanks! Your message is ready to be processed.&lt;/<span <span class="attr">class</span>="tag">p</span>&gt;
+&lt;/<span <span class="attr">class</span>="tag">form</span>&gt;</code></pre>
 <p>The frontend should represent loading, success, and error states. Actually sending data requires a real endpoint or service. Never put private credentials in a static page.</p>
 </section>
 
@@ -463,7 +788,20 @@ $dispatch    communicate with another component</code></pre>
 
 <section class="chapter" id="ch18"><div class="kicker">Chapter 18</div><h1>Performance and Optimization</h1>
 <p>Performance is not a score you chase blindly. <strong>Measure first, identify the bottleneck, change something, and measure again.</strong></p>
-<pre><code>Measure
+<div class="diagram">
+  <div class="diagram-title">The performance optimization loop</div>
+  
+<div class="flow">
+  <span class="flow-step">Measure</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Find bottleneck</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Optimize</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Test again</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Compare</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Ship</span>
+</div>
+
+</div>
+<pre><code class="hl language-text">Measure
   ↓
 Find the bottleneck
   ↓
@@ -488,74 +826,104 @@ Document the result</code></pre>
 </section>
 
 <section class="chapter" id="ch20"><div class="kicker">Chapter 20</div><h1>Git, Deployment, and Final Audit</h1>
-<pre><code>git init
-git add .
-git commit -m "Build initial landing page"
-git branch -M main
-git remote add origin YOUR_REPOSITORY_URL
-git push -u origin main</code></pre>
+<pre><code class="hl language-bash"><span class="fn">git</span> init
+<span class="fn">git</span> add .
+<span class="fn">git</span> commit -m <span class="str">"Build initial landing page"</span>
+<span class="fn">git</span> branch -M main
+<span class="fn">git</span> remote add origin YOUR_REPOSITORY_URL
+<span class="fn">git</span> push -u origin main</code></pre>
 <p>Once deployed, open the real public URL. Test it on your phone. Open the console. Click every navigation item. Test expected and unexpected form inputs. Run performance checks again.</p>
 <div class="checkpoint"><strong>Checkpoint</strong><ul><li>Production URL works.</li><li>Repository contains the release.</li><li>You can identify the release commit.</li><li>You tested production rather than assuming local success.</li></ul></div>
 </section>
 
 <section class="chapter" id="ch21"><div class="kicker">Chapter 21</div><h1>From Brief to Finished Website</h1>
-<pre><code>1. Understand the brief
-2. Plan the page
-3. Build semantic HTML
-4. Style with Tailwind
-5. Add Alpine interactions
-6. Make it responsive
-7. Add real content/assets
-8. Validate accessibility
-9. Test production behavior
-10. Measure performance
-11. Fix issues
-12. Deploy
-13. Re-test
-14. Document and hand off</code></pre>
-<p>Technology is only half the job. A repeatable workflow is what makes the result dependable.</p>
+<pre><code class="hl language-text"><span class="num">1</span>. Understand the brief
+<span class="num">2</span>. Plan the page
+<span class="num">3</span>. Build semantic HTML
+<span class="num">4</span>. Style with Tailwind
+<span class="num">5</span>. Add Alpine interactions
+<span class="num">6</span>. Make it responsive
+<span class="num">7</span>. Add real content/assets
+<span class="num">8</span>. Validate accessibility
+<span class="num">9</span>. Test production behavior
+<span class="num">10</span>. Measure performance
+<span class="num">11</span>. Fix issues
+<span class="num">12</span>. Deploy
+<span class="num">13</span>. Re-test
+<span class="num">14</span>. Document and hand off</code></pre>
+
+<div class="diagram">
+  <div class="diagram-title">The Dulla website workflow</div>
+  
+<div class="flow">
+  <span class="flow-step">Brief</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Plan</span><span class="flow-arrow">→</span>
+  <span class="flow-step">HTML</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Tailwind</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Alpine</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Responsive</span><span class="flow-arrow">→</span>
+  <span class="flow-step">QA</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Performance</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Deploy</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Production QA</span>
+</div>
+
+</div><p>Technology is only half the job. A repeatable workflow is what makes the result dependable.</p>
 <h2>Questions before development</h2>
 <ul><li>Who is the audience?</li><li>What action should visitors take?</li><li>What content is required?</li><li>What assets does the client have?</li><li>What must be editable later?</li></ul>
 </section>
 
 <section class="chapter" id="ch22"><div class="kicker">Chapter 22</div><h1>Troubleshooting and Debugging</h1>
 <h2>If something is visually wrong</h2>
-<pre><code>1. Inspect the element.
-2. Identify the layout mechanism.
-3. Check width/max-width.
-4. Check padding/margin/gap.
-5. Check breakpoint variants.
-6. Check overflow.
-7. Check positioning and z-index.</code></pre>
+<pre><code class="hl language-text"><span class="num">1</span>. Inspect the element.
+<span class="num">2</span>. Identify the layout mechanism.
+<span class="num">3</span>. Check width/max-width.
+<span class="num">4</span>. Check padding/margin/gap.
+<span class="num">5</span>. Check breakpoint variants.
+<span class="num">6</span>. Check overflow.
+<span class="num">7</span>. Check positioning and z-index.</code></pre>
 <h2>If Alpine is not working</h2>
-<pre><code>1. Confirm Alpine is loaded.
-2. Check the console.
-3. Check x-data.
-4. Check directive spelling.
-5. Check state names.
-6. Simplify the expression.
-7. Add complexity back one piece at a time.</code></pre>
+<pre><code class="hl language-text"><span class="num">1</span>. Confirm Alpine is loaded.
+<span class="num">2</span>. Check the console.
+<span class="num">3</span>. Check x-data.
+<span class="num">4</span>. Check directive spelling.
+<span class="num">5</span>. Check state names.
+<span class="num">6</span>. Simplify the expression.
+<span class="num">7</span>. Add complexity back one piece at a time.</code></pre>
 <h2>If an image is broken</h2>
-<pre><code>1. Inspect the URL.
-2. Check capitalization.
-3. Check the folder path.
-4. Open the image URL directly.
-5. Check Network.
-6. Check the production path.</code></pre>
+<pre><code class="hl language-text"><span class="num">1</span>. Inspect the URL.
+<span class="num">2</span>. Check capitalization.
+<span class="num">3</span>. Check the folder path.
+<span class="num">4</span>. Open the image URL directly.
+<span class="num">5</span>. Check Network.
+<span class="num">6</span>. Check the production path.</code></pre>
 <h2>If the site is slow</h2>
-<pre><code>1. Measure.
-2. Find the biggest resource.
-3. Check images.
-4. Check third-party scripts.
-5. Check fonts.
-6. Check JavaScript.
-7. Re-test after the change.</code></pre>
+<pre><code class="hl language-text"><span class="num">1</span>. Measure.
+<span class="num">2</span>. Find the biggest resource.
+<span class="num">3</span>. Check images.
+<span class="num">4</span>. Check third-party scripts.
+<span class="num">5</span>. Check fonts.
+<span class="num">6</span>. Check JavaScript.
+<span class="num">7</span>. Re-test after the change.</code></pre>
 <p>Debugging is not avoiding errors. It is becoming good at locating causes.</p>
 </section>
 
 <section class="chapter" id="ch23"><div class="kicker">Chapter 23</div><h1>Working with AI Without Losing Understanding</h1>
 <p>AI tools can accelerate implementation, exploration, debugging, and repetitive work. They do not remove the developer's responsibility for the result.</p>
-<pre><code>Understand the requirement
+<div class="diagram">
+  <div class="diagram-title">AI-assisted development: the developer stays in the loop</div>
+  
+<div class="flow">
+  <span class="flow-step">Requirement</span><span class="flow-arrow">→</span>
+  <span class="flow-step">AI assistance</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Read & understand</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Run & test</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Fix & verify</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Ship</span>
+</div>
+
+</div>
+<pre><code class="hl language-text">Understand the requirement
         ↓
 Ask for help where useful
         ↓
@@ -585,15 +953,15 @@ Ship only what you understand</code></pre>
 
 <section class="chapter" id="quick"><div class="kicker">Reference</div><h1>Quick Reference</h1>
 <h2>HTML</h2>
-<pre><code>&lt;header&gt; &lt;nav&gt; &lt;main&gt; &lt;section&gt; &lt;article&gt; &lt;footer&gt;
-&lt;h1&gt; &lt;h2&gt; &lt;h3&gt;
-&lt;p&gt; &lt;a&gt; &lt;button&gt; &lt;img&gt;
-&lt;ul&gt; &lt;ol&gt; &lt;li&gt;
-&lt;form&gt; &lt;label&gt; &lt;input&gt; &lt;textarea&gt; &lt;select&gt;</code></pre>
+<pre><code class="hl language-html">&lt;<span <span class="attr">class</span>="tag">header</span>&gt; &lt;<span <span class="attr">class</span>="tag">nav</span>&gt; &lt;<span <span class="attr">class</span>="tag">main</span>&gt; &lt;<span <span class="attr">class</span>="tag">section</span>&gt; &lt;<span <span class="attr">class</span>="tag">article</span>&gt; &lt;<span <span class="attr">class</span>="tag">footer</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">h1</span>&gt; &lt;<span <span class="attr">class</span>="tag">h2</span>&gt; &lt;<span <span class="attr">class</span>="tag">h3</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">p</span>&gt; &lt;<span <span class="attr">class</span>="tag">a</span>&gt; &lt;<span <span class="attr">class</span>="tag">button</span>&gt; &lt;<span <span class="attr">class</span>="tag">img</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">ul</span>&gt; &lt;<span <span class="attr">class</span>="tag">ol</span>&gt; &lt;<span <span class="attr">class</span>="tag">li</span>&gt;
+&lt;<span <span class="attr">class</span>="tag">form</span>&gt; &lt;<span <span class="attr">class</span>="tag">label</span>&gt; &lt;<span <span class="attr">class</span>="tag">input</span>&gt; &lt;<span <span class="attr">class</span>="tag">textarea</span>&gt; &lt;<span <span class="attr">class</span>="tag">select</span>&gt;</code></pre>
 <h2>Tailwind</h2>
-<pre><code>Layout:      flex grid block hidden relative absolute
+<pre><code class="hl language-text">Layout:      flex grid block hidden relative absolute
 Flex:        flex-col flex-row items-center justify-between gap-*
-Grid:        grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+Grid:        grid-cols-<span class="num">1</span> md:grid-cols-<span class="num">2</span> lg:grid-cols-<span class="num">3</span>
 Spacing:     p-* px-* py-* m-* mx-auto gap-*
 Sizing:      w-full max-w-* min-h-* aspect-*
 Typography:  text-* font-* leading-* tracking-*
@@ -601,7 +969,7 @@ Appearance:  bg-* text-* border rounded-* shadow-*
 Images:      object-cover object-contain
 Responsive:  sm:* md:* lg:* xl:* 2xl:*</code></pre>
 <h2>Alpine</h2>
-<pre><code>x-data
+<pre><code class="hl language-text">x-data
 x-show
 x-if
 x-on / @click
